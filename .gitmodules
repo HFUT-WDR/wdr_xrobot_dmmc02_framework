@@ -1,9 +1,6 @@
 [submodule "Middlewares/Third_Party/LibXR"]
 	path = Middlewares/Third_Party/LibXR
 	url = https://github.com/xrobot-org/libxr.git
-[submodule "ModuleIndex"]
-	path = ModuleIndex
-	url = https://github.com/WDR-Xrobot-org/xrobot-ci.git
 [submodule "Modules/WDR-Xrobot-org/ESKF"]
 	path = Modules/WDR-Xrobot-org/ESKF
 	url = https://github.com/WDR-Xrobot-org/ESKF.git

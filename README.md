@@ -86,7 +86,7 @@ cd wdr_xrobot_dmmc02_framework
 git submodule update --init --recursive
 ```
 
-子模块包含 LibXR C++ 库和 `ModuleIndex` 模块索引。仅下载主工程 ZIP 不能替代完整的子模块初始化。
+子模块包含 LibXR C++ 库及各模块仓库。仅下载主工程 ZIP 不能替代完整的子模块初始化。
 
 ### 2.3 安装固定版本的 Python 工具
 
@@ -222,7 +222,7 @@ echo WDR_READY
 | `User/app_main.cpp` | 板级入口，通过 `XR_REGISTER` 注册资源，再调用 `XROBOT_MAIN()` |
 | `User/xrobot.yaml` | 实际启用的模块、实例顺序、设备参数和资源绑定 |
 | `Modules/modules.yaml` | 模块依赖及 XRobot 工具版本 |
-| `Modules/sources.yaml`、`ModuleIndex/` | 模块来源和索引 |
+| `Modules/sources.yaml` | 模块索引源（官方索引与 `WDR-Xrobot-org/xrobot-ci`） |
 | `xrobot.lock` | 模块锁定提交，由工具维护 |
 | `Modules/<组织>/<模块名>/` | 独立模块仓库的实现代码 |
 
@@ -300,7 +300,7 @@ python tests/board_support/run_tests.py
 
 | 现象 | 检查方法 |
 | --- | --- |
-| 私有仓库提示无权限或无法找到 | 确认账号有组织仓库权限；核对 HTTPS / SSH 认证及 `ModuleIndex` 子模块是否完整 |
+| 私有仓库提示无权限或无法找到 | 确认账号有组织仓库权限；核对 HTTPS / SSH 认证及 `Modules/sources.yaml` 中的索引配置 |
 | `xrobot` / `libxr` 找不到或版本不符 | 激活本工程虚拟环境，重新按 `requirements-tools.txt` 安装 |
 | `--frozen` 提示锁文件与清单不一致 | 检查是否混用了不同版本的清单与锁文件；需要升级时由维护者正常解析并提交一致版本 |
 | 离线恢复失败 | 先联网执行 `xrobot setup --frozen`，确保模块目录和锁定提交都存在 |
